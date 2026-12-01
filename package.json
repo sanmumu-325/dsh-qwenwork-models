@@ -1,6 +1,6 @@
 {
   "name": "@sanmumu/dsh-qwenwork-models",
-  "version": "1.6.0",
+  "version": "2.0.0",
   "type": "module",
   "description": "Unofficial local integration that exposes a locally signed-in QwenWork desktop app's chat models as a DeepSeek Harness LLM provider. For your own account only.",
   "icon": "./icon.svg",
@@ -22,6 +22,7 @@
     "url": "https://github.com/sanmumu-325/dsh-qwenwork-models/issues"
   },
   "engines": {
+    "node": "^22.19.0 || >=24.0.0",
     "dsh": ">=0.2.1-rc.2"
   },
   "exports": {
@@ -33,6 +34,12 @@
   "files": [
     "index.js",
     "stream.js",
+    "anthropic.js",
+    "messages.js",
+    "catalog.js",
+    "mint.js",
+    "safe-storage.js",
+    "keyring.js",
     "credentials.js",
     "pool.js",
     "pool-http.js",
@@ -50,10 +57,15 @@
     "PUBLISHING.md"
   ],
   "dsh": {
-    "bundle": { "patch": "./cordis.patch.yml" },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
     "client": {
       "platform": "web",
-      "inject": ["slots", "locale"]
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-locale"
+      ]
     }
   }
 }

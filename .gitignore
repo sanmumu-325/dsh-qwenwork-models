@@ -1,6 +1,8 @@
 node_modules/
 *.tgz
+*.tar.gz
 _pack/
 *.log
+.mcode/
 .DS_Store
 Thumbs.db
